@@ -1,0 +1,169 @@
+body {
+  margin: auto;
+  width: min(92%, 960px);
+  color: #142d60;
+  font: 18px "Comic Sans MS", "Trebuchet MS", sans-serif;
+  background-color: #fafdff;
+  background-image: linear-gradient(#cedff478 1px, transparent 1px),
+                    linear-gradient(90deg, #cedff478 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+header, nav, .logo, #steps {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+header {
+  justify-content: space-between;
+  padding: 20px 0 14px;
+  border-bottom: 3px double #20469b;
+}
+a, button {
+  cursor: pointer;
+  font: inherit;
+  text-decoration: none;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+}
+nav a:hover, nav button:hover, #back:hover, #steps button:hover {
+  text-decoration: underline;
+}
+.logo {
+  font-size: 34px;
+  font-weight: bold;
+  gap: 6px;
+  color: #1541a3;
+  transform: rotate(-2deg);
+}
+#steps {
+  justify-content: center;
+  gap: 14px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+  font-size: 17px;
+}
+.current, #save {
+  background: #ffea69;
+  padding: 3px 9px;
+  font-weight: bold;
+  transform: rotate(-1deg);
+}
+#steps button { color: #1345af; text-decoration: underline; }
+h1 {
+  text-align: center;
+  font-size: clamp(28px, 4vw, 43px);
+  margin: 17px 0 38px;
+}
+h1::after {
+  content: "";
+  display: block;
+  margin: 3px auto;
+  border-top: 4px solid #1754d2;
+  width: 185px;
+  border-radius: 60%;
+  transform: rotate(-2deg);
+}
+#cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px 26px;
+}
+.card, dialog {
+  background: white;
+  color: inherit;
+  border: 2px solid #243e79;
+  box-shadow: 4px 5px #c6d6ee;
+  padding: 22px 10px;
+}
+.card {
+  position: relative;
+  font-size: 22px;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+.transport .card { padding: 18px 6px 12px; }
+.transport .card:nth-child(odd) { transform: rotate(-1deg); }
+.transport .card:nth-child(even) { transform: rotate(1deg); }
+.transport .card::before {
+  content: "";
+  position: absolute;
+  width: 78px;
+  height: 22px;
+  top: -12px;
+  left: calc(50% - 39px);
+  background: #ffe677c9;
+  transform: rotate(-6deg);
+}
+.transport .card:nth-child(even)::before { transform: rotate(5deg); }
+.photo {
+  display: block;
+  width: min(100%, 168px);
+  aspect-ratio: 1;
+  margin: auto auto 5px;
+  background-image: url(vehicles.png);
+  background-size: 300% 200%;
+}
+.card:hover, .card:focus-visible {
+  color: #104abf;
+  box-shadow: 5px 6px #ffde45;
+  border-color: #104abf;
+}
+small { display: block; font-size: 15px; font-weight: normal; }
+#back { margin-top: 32px; }
+footer { text-align: center; margin: 34px 0; font-size: 15px; }
+dialog { width: min(78%, 380px); padding: 24px; }
+dialog::backdrop { background: #13295277; }
+#close { float: right; font: 30px Arial; width: 36px; }
+h2 { margin: 0 34px 0 0; font-size: 25px; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  header { flex-direction: column; gap: 10px; padding-top: 10px; }
+  nav { font-size: 16px; gap: 17px; }
+  .logo { font-size: 28px; }
+  #steps { font-size: 14px; gap: 6px; margin-top: 18px; }
+  #cards { grid-template-columns: 1fr; gap: 16px; }
+  #cards.transport { grid-template-columns: 1fr 1fr; gap: 26px 14px; }
+  .card { font-size: 17px; padding: 15px 5px; }
+  .photo { width: min(31vw, 150px); }
+  h1 { margin: 16px 0 29px; }
+  footer { font-size: 13px; }
+}
+.photo.fault {
+  background: none;
+  width: min(28vw, 123px);
+}
+.fault svg { display: block; width: 100%; }
+.card { display: flex; flex-direction: column; align-items: center; }
+.card .photo { margin: 0 auto 8px; }
+.card small { margin-bottom: 5px; }
+#text { text-align: center; }
+
+article {
+  max-width: 690px;
+  margin: auto;
+  padding: 24px clamp(16px, 4vw, 44px);
+  background: white;
+  border: 2px solid #243e79;
+  box-shadow: 5px 6px #c6d6ee;
+  line-height: 1.55;
+  font-family: "Trebuchet MS", sans-serif;
+}
+#intro { display: flex; gap: 18px; align-items: center; font-size: 16px; }
+#intro .photo { width: 88px; flex: none; margin: 0; }
+#intro strong { display: block; font-size: 21px; }
+#warning { background: #fff4b6; border-left: 4px solid #ec913e; padding: 14px; }
+article h2 { font-family: "Comic Sans MS", sans-serif; margin: 22px 0 0; }
+ol { padding-left: 27px; }
+li { padding-left: 5px; margin: 0 0 15px; }
+li::marker { font-weight: bold; color: #164dbe; }
+aside { font-size: 16px; }
+aside a { color: #1345af; text-decoration: underline; }
+#save { margin: 22px 0 6px; padding: 8px 12px; }
+@media (max-width: 550px) {
+  article { font-size: 16px; padding: 14px; }
+  #intro { gap: 10px; font-size: 14px; }
+  #intro .photo { width: 58px; }
+  #intro strong { font-size: 18px; }
+}

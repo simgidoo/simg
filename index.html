@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рембаза — каталог ремонта транспорта</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a href="#" class="logo">
+      <svg viewBox="0 0 50 50" width="46" height="46" aria-hidden="true">
+        <path d="M30 22L13 42Q5 48 3 39Q2 35 7 32L26 16Q24 2 39 3L32 11L38 17L46 9Q49 24 30 22Z" stroke-width="3" stroke-linejoin="round" fill="#ffdf4c" stroke="currentColor"/>
+        <circle cx="9" cy="37" r="2" fill="currentColor"/>
+      </svg>
+      Рембаза
+    </a>
+    <nav>
+      <a href="#">Каталог</a>
+      <a id="favorites" href="#favorites">★ Избранное</a>
+      <button id="help">О сайте</button>
+    </nav>
+  </header>
+  <main>
+    <div id="steps"></div>
+    <h1 id="title" aria-live="polite"></h1>
+    <div id="cards"></div>
+    <article hidden>
+      <div id="intro"></div>
+      <p id="warning"></p>
+      <h2 id="action"></h2>
+      <ol id="instructions"></ol>
+      <aside id="source"></aside>
+      <button id="save"></button>
+      <small id="status" role="status"></small>
+    </article>
+    <button id="back">← Назад</button>
+  </main>
+  <footer>Проект по информатике, 8 класс. Общие советы по ремонту.</footer>
+  <dialog id="info" aria-labelledby="heading">
+    <button id="close" aria-label="Закрыть">×</button>
+    <h2 id="heading"></h2>
+    <p id="text"></p>
+
+  </dialog>
+  <script src="catalog.js"></script>
+  <script src="pictures.js"></script>
+  <script src="guides.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
